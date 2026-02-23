@@ -25,7 +25,44 @@ class CounterWidget extends StatefulWidget {
 class _CounterWidgetState extends State<CounterWidget> {
   // set counter value
   int _counter = 0;
+  
+  void dispose() {
+    super.dispose();
+  }
 
+  void _incrementCounter() {
+    if (_counter < 100) {
+      setState(() {
+        _counter++;
+      });
+    }
+  }
+
+  void _decrementCounter() {
+    if (_counter > 0) {
+      setState(() {
+        _counter--;
+      });
+    }
+  }
+
+  void _resetCounter() {
+    setState(() {
+      _counter = 0;
+    });
+  }
+
+  Color _getCounterColor() {
+    if (_counter > 50) {
+      return Colors.green;
+    } else if (1 <=_counter && _counter <= 50) {
+      return Colors.orange;
+    } else {
+      return Colors.red;
+    }
+  }
+
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -37,7 +74,7 @@ class _CounterWidgetState extends State<CounterWidget> {
         children: [
           Center(
             child: Container(
-              color: Colors.blue,
+              color: _getCounterColor(),
               child: Text(
                 '$_counter',
                 style: const TextStyle(fontSize: 50.0),
@@ -56,8 +93,28 @@ class _CounterWidgetState extends State<CounterWidget> {
             activeColor: Colors.blue,
             inactiveColor: Colors.red,
           ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              ElevatedButton(
+                onPressed: _incrementCounter,
+                child: const Text('Ignite'),
+              ),
+              ElevatedButton(
+                onPressed: _decrementCounter,
+                child: const Text('Abort'),
+              ),
         ],
       ),
-    );
+      ElevatedButton(
+        onPressed: _resetCounter,
+        child: const Text('Reset'),
+      ),
+      AlertDialog(
+        title: const Text('Launch Status'),
+        content: Text(_counter == 100 ? '🚀 Rocket Launched!' : 'Rocket not ready.'),
+      ),
+        ]
+    ));
   }
 }
